@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso
+
+      - name: Build ISO
+        run: |
+          chmod +x scripts/build.sh
+          ./scripts/build.sh
+
+      - name: Smoke test ISO artifact
+        run: |
+          chmod +x tests/smoke_boot.sh
+          ./tests/smoke_boot.sh
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: moonlightos-iso
+          path: build/output/moonlightos-latest.iso

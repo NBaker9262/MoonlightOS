@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonlightOS First Boot Configuration",
+  "type": "object",
+  "required": [
+    "language",
+    "timezone",
+    "keyboardLayout",
+    "network",
+    "audioOutput",
+    "moonlightHost",
+    "autoReconnect",
+    "autoUpdate",
+    "readOnlyRoot",
+    "developerMode"
+  ],
+  "properties": {
+    "language": { "type": "string", "minLength": 2 },
+    "timezone": { "type": "string" },
+    "keyboardLayout": { "type": "string" },
+    "network": {
+      "type": "object",
+      "properties": {
+        "ethernetPreferred": { "type": "boolean" },
+        "wifiSsid": { "type": "string" },
+        "wifiDhcp": { "type": "boolean" }
+      },
+      "required": ["ethernetPreferred"]
+    },
+    "bluetoothPairControllers": { "type": "boolean" },
+    "audioOutput": { "type": "string" },
+    "enableWol": { "type": "boolean" },
+    "moonlightHost": { "type": "string" },
+    "autoReconnect": { "type": "boolean" },
+    "reconnectLastApp": { "type": "boolean" },
+    "autoUpdate": { "type": "boolean" },
+    "readOnlyRoot": { "type": "boolean" },
+    "enableSsh": { "type": "boolean" },
+    "passwordlessLogin": { "type": "boolean" },
+    "enableWebConfig": { "type": "boolean" },
+    "cpuPerformanceMode": { "type": "string", "enum": ["balanced", "performance"] },
+    "developerMode": { "type": "boolean" }
+  }
+}

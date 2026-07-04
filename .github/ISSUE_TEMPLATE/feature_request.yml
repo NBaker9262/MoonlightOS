@@ -1,0 +1,24 @@
+name: Feature Request
+description: Suggest an improvement aligned with MoonlightOS goals
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the user or engineering problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Explain how this improves latency, boot speed, reliability, or maintainability
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Tradeoffs
+      description: Mention complexity, risks, and alternatives considered
